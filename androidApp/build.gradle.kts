@@ -4,11 +4,11 @@ plugins {
 }
 
 android {
-    namespace = "com.masterai.app"
+    namespace = "com.pixel9.masterai"
     compileSdk = 37
 
     defaultConfig {
-        applicationId = "com.masterai.app"
+        applicationId = "com.pixel9.masterai"
         minSdk = 24
         targetSdk = 37
         versionCode = 1

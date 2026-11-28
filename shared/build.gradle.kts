@@ -14,7 +14,7 @@ kotlin {
     }
 
     android {
-        namespace = "com.masterai.app.shared"
+        namespace = "com.pixel9.masterai.shared"
         compileSdk = 37
         minSdk = 24
         androidResources {

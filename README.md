@@ -76,5 +76,5 @@ See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) and [SECURITY.md](SECURITY.md) 
 
 ### Run Desktop Preview (JVM)
 ```bash
-./gradlew :shared:jvmRun -DmainClass=com.masterai.app.DesktopMainKt
+./gradlew :shared:jvmRun -DmainClass=com.pixel9.masterai.DesktopMainKt
 ```
