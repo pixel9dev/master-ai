@@ -259,7 +259,7 @@ def route_after_eval(state: AgentState) -> str:
                 keySkills = listOf("LangChain", "Tool Calling", "REST APIs", "TypeScript/Node.js"),
                 executiveSummary = "Giving an LLM write access to HRIS, payroll, or CRM APIs requires idempotency keys, strict Zod/Pydantic schemas, and scoped user-context credentials.",
                 architectureNotes = listOf(
-                    "Bind caller identity from JWT session contextâ€”never let the LLM pass `employee_id` or `tenant_id` as free text.",
+                    "Bind caller identity from JWT session context\u2014never let the LLM pass `employee_id` or `tenant_id` as free text.",
                     "Separate read-only lookup tools from mutating tools; route mutations through confirmation or idempotency keys.",
                     "Return compact, structured tool errors (`code`, `hint`) so the agent self-corrects cleanly instead of crashing."
                 ),
@@ -443,7 +443,7 @@ ORDER BY rrf_score DESC LIMIT 8;
                 subtitle = "HNSW tuning, tenant isolation, and ACID vector updates",
                 estimatedMinutes = 15,
                 keySkills = listOf("PostgreSQL", "Python", "REST APIs", "Responsible AI"),
-                executiveSummary = "Running PostgreSQL with `pgvector` keeps permissions, transactional state, and embeddings in one ACID storeâ€”eliminating sync drift between relational DBs and external vector silos.",
+                executiveSummary = "Running PostgreSQL with `pgvector` keeps permissions, transactional state, and embeddings in one ACID store\u2014eliminating sync drift between relational DBs and external vector silos.",
                 architectureNotes = listOf(
                     "Prefer `HNSW` (`m=16, ef_construction=64`) over `IVFFlat` for zero-retraining incremental inserts and superior recall.",
                     "Apply PostgreSQL Row-Level Security (RLS) on `tenant_id` / `department_scope` so unauthorized chunks never enter context.",
@@ -501,7 +501,7 @@ CREATE POLICY tenant_isolation ON doc_chunks
                 subtitle = "Parsing invoices, payslips, and multi-column compliance PDFs",
                 estimatedMinutes = 13,
                 keySkills = listOf("Document Intelligence", "Python", "Textract", "RAG"),
-                executiveSummary = "Enterprise processes (payroll, onboarding, compliance) run on messy scans, merged table cells, and signaturesâ€”not clean Markdown. Preserve layout geometry during extraction.",
+                executiveSummary = "Enterprise processes (payroll, onboarding, compliance) run on messy scans, merged table cells, and signatures\u2014not clean Markdown. Preserve layout geometry during extraction.",
                 architectureNotes = listOf(
                     "Extract key-value pairs and table grids explicitly instead of flattening multi-column PDFs into garbled reading order.",
                     "Attach page number, bounding box, and OCR confidence score as chunk metadata for clickable audit citations.",

@@ -183,7 +183,7 @@ private fun CostOptimizerLabContent(
                     }
                 }
                 Text(
-                    text = "${input.modelTier.displayName} â€¢ ${input.modelTier.providerHint}",
+                    text = "${input.modelTier.displayName} \u2022 ${input.modelTier.providerHint}",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )

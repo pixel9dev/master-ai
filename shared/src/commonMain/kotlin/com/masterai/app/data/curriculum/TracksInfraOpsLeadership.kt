@@ -22,9 +22,9 @@ internal object TracksInfraOpsLeadership {
                 subtitle = "Unified model invocation, PII filters, and cross-region throughput",
                 estimatedMinutes = 14,
                 keySkills = listOf("Amazon Bedrock", "Generative AI", "Python", "Responsible AI"),
-                executiveSummary = "Amazon Bedrock provides IAM-governed access to foundation models via PrivateLinkâ€”keeping enterprise data inside your AWS security perimeter with zero model-training retention.",
+                executiveSummary = "Amazon Bedrock provides IAM-governed access to foundation models via PrivateLink\u2014keeping enterprise data inside your AWS security perimeter with zero model-training retention.",
                 architectureNotes = listOf(
-                    "Use the unified Bedrock `Converse` API so swapping Claude, Nova, or Llama models requires config changesâ€”not rewrites.",
+                    "Use the unified Bedrock `Converse` API so swapping Claude, Nova, or Llama models requires config changes\u2014not rewrites.",
                     "Attach Bedrock Guardrails for topic denial, PII masking, and contextual grounding checks at inference time.",
                     "Configure Cross-Region Inference Profiles and provisioned throughput for predictable enterprise SLA latency."
                 ),
@@ -80,7 +80,7 @@ resp = bedrock.converse(
                 keySkills = listOf("SageMaker", "Machine Learning", "MLOps", "Python"),
                 executiveSummary = "Use RAG for changing knowledge; use SageMaker LoRA fine-tuning when you need strict domain style, specialized classification, or 5x cheaper private inference on open-weight models.",
                 architectureNotes = listOf(
-                    "Never fine-tune to memorize volatile HR/compliance policiesâ€”use RAG for knowledge and LoRA for format/behavior.",
+                    "Never fine-tune to memorize volatile HR/compliance policies\u2014use RAG for knowledge and LoRA for format/behavior.",
                     "Serve fine-tuned Llama/Qwen models via LMI / vLLM containers on SageMaker with continuous batching.",
                     "Use SageMaker Inference Components & Async Inference for spiky document batches to avoid idle GPU burn."
                 ),
@@ -366,7 +366,7 @@ if window.hourly_spend_usd > workflow.budget_cap_usd:
                 keySkills = listOf("DPDP Act 2023", "Data Privacy", "Responsible AI", "Compliance"),
                 executiveSummary = "Under India's Digital Personal Data Protection (DPDP) Act 2023, AI teams processing employee, candidate, or customer personal data act for Data Fiduciaries bound by notice, consent, security safeguards, and erasure.",
                 architectureNotes = listOf(
-                    "Purpose Limitation (Sec 5/6): Tag every AI request with a verified `consent_purpose`â€”never repurpose payroll KYC data for unrelated model training.",
+                    "Purpose Limitation (Sec 5/6): Tag every AI request with a verified `consent_purpose`\u2014never repurpose payroll KYC data for unrelated model training.",
                     "Reasonable Security Safeguards (Sec 8(5)): Encrypt data at rest/transit, isolate tenants via RLS, and redact raw PII before third-party LLM calls.",
                     "Right to Erasure (Sec 12): Store `principal_id` metadata on every `pgvector` chunk and LangGraph checkpoint so deletion requests purge all derived embeddings."
                 ),
@@ -473,7 +473,7 @@ def tokenize_pii(text: str, vault: dict[str, str]) -> str:
                 executiveSummary = "In high-impact HR domains (recruitment, onboarding, payroll), AI systems must strip protected attributes, produce verifiable evidence citations, and keep humans in final decision loops.",
                 architectureNotes = listOf(
                     "Strip candidate name, gender, age, photo, and pin code before rubric scoring in recruitment copilots.",
-                    "Require cited evidence spans for every competency scoreâ€”never produce opaque numeric rejections.",
+                    "Require cited evidence spans for every competency score\u2014never produce opaque numeric rejections.",
                     "Audit model outputs quarterly across demographic subgroups for parity and calibration drift."
                 ),
                 codeSnippet = CodeSnippet(
@@ -639,7 +639,7 @@ ROLLOUT_GATES = {
                 subtitle = "KPI dashboards: turnaround time, unit cost, and net savings",
                 estimatedMinutes = 12,
                 keySkills = listOf("Stakeholder Management", "ROI", "Business Outcomes", "AI Strategy"),
-                executiveSummary = "Executives fund realized business outcomesâ€”not perplexity scores. Translate technical metrics (RAGAS, P95 latency) into CFO/COO metrics: hours saved, SLA compliance, error reduction, and net run-rate savings.",
+                executiveSummary = "Executives fund realized business outcomes\u2014not perplexity scores. Translate technical metrics (RAGAS, P95 latency) into CFO/COO metrics: hours saved, SLA compliance, error reduction, and net run-rate savings.",
                 architectureNotes = listOf(
                     "Define baseline KPIs WITH Finance & Ops leaders before kickoff (avg handling time, exception backlog, cost per ticket).",
                     "Report Net Savings = Gross Ops Labor/Error Reduction minus Full AI Run Cost (Bedrock + SageMaker + RDS + Support).",
@@ -681,7 +681,7 @@ quarterly_roi = {
                             "Six months after launch",
                             "Before engineering build starts, aligned jointly with Ops & Finance stakeholders",
                             "Only if costs exceed budget",
-                            "Neverâ€”baselines change randomly"
+                            "Never\u2014baselines change randomly"
                         ),
                         correctIndex = 1,
                         explanation = "Pre-agreed baselines prevent goalpost shifting and prove objective business impact."

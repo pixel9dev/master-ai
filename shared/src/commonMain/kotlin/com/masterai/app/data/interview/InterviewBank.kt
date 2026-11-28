@@ -128,7 +128,7 @@ object InterviewBank {
                 "Pre-agreed ops baselines with Finance/COO (AHT, cost/case, SLA)",
                 "Shadow -> Copilot -> Bounded Autonomy rollout with Net Savings scorecard"
             ),
-            modelAnswer = "Organize the 24 engineers into four 6-person podsâ€”AI Platform/Gateway, Agentic Workflows, RAG & Document Intelligence, and LLMOps/Evalsâ€”each anchored by a Tech Lead. Eliminate duplication through mandatory Gateway & Eval templates and concise RFC reviews. Align with business stakeholders on pre-project baselines and report Net Realized Savings (labor/error savings minus full AWS/API/HITL cost).",
+            modelAnswer = "Organize the 24 engineers into four 6-person pods\u2014AI Platform/Gateway, Agentic Workflows, RAG & Document Intelligence, and LLMOps/Evals\u2014each anchored by a Tech Lead. Eliminate duplication through mandatory Gateway & Eval templates and concise RFC reviews. Align with business stakeholders on pre-project baselines and report Net Realized Savings (labor/error savings minus full AWS/API/HITL cost).",
             selfCheckQuestion = "Which metric gives CFOs and business stakeholders the truest measure of enterprise AI adoption?",
             selfCheckOptions = listOf(
                 "Raw model parameter count",

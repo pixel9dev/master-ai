@@ -2,6 +2,7 @@ package com.masterai.app
 
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
@@ -26,9 +27,11 @@ class MasterAiInstrumentedTest {
     }
 
     @Test
-    fun navigateAcrossAllTabsAndVerifyThemeToggle() {
+    fun splashOverlayDismissesAndNavigatesAcrossAllTabs() {
+        // Wait for Compose splash overlay (either still visible or already auto-dismissing) to finish
         composeRule.waitUntil(timeoutMillis = 10_000) {
-            composeRule.onAllNodesWithText("Master enterprise AI").fetchSemanticsNodes().isNotEmpty()
+            composeRule.onAllNodesWithTag("master_ai_splash").fetchSemanticsNodes().isEmpty() &&
+                composeRule.onAllNodesWithText("Master enterprise AI").fetchSemanticsNodes().isNotEmpty()
         }
         composeRule.onNodeWithText("Master enterprise AI").assertIsDisplayed()
 

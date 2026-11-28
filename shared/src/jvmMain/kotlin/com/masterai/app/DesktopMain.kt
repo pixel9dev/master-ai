@@ -9,7 +9,7 @@ import com.masterai.app.ui.MasterAiApp
 fun main() = application {
     Window(
         onCloseRequest = ::exitApplication,
-        title = "Master AI â€” AI Engineer Command Center",
+        title = "Master AI \u2014 AI Engineer Command Center",
         state = rememberWindowState(width = 430.dp, height = 880.dp)
     ) {
         MasterAiApp()

@@ -95,7 +95,7 @@ fun InterviewScreen(
                         state.readiness.jdSkills.forEach { jdSkill ->
                             val color = if (jdSkill.isReady) ext.emerald else ext.cyan
                             StatusBadge(
-                                text = "${jdSkill.skillName} â€¢ ${jdSkill.masteryPercent}%",
+                                text = "${jdSkill.skillName} \u2022 ${jdSkill.masteryPercent}%",
                                 color = color
                             )
                         }
@@ -205,7 +205,7 @@ private fun InterviewScenarioCard(
                     Text("Interviewer Evaluation Signals", style = MaterialTheme.typography.labelLarge, color = ext.amber)
                     Spacer(Modifier.height(4.dp))
                     question.keySignals.forEach { sig ->
-                        Text("â€¢ $sig", style = MaterialTheme.typography.bodySmall)
+                        Text("\u2022 $sig", style = MaterialTheme.typography.bodySmall)
                     }
 
                     Spacer(Modifier.height(10.dp))

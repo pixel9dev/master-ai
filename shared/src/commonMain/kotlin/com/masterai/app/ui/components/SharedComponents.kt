@@ -98,7 +98,7 @@ fun ReadinessHeroCard(
                         )
                         Spacer(Modifier.width(7.dp))
                         Text(
-                            text = if (readiness.overallPercent >= 50) "On track Â· ${readiness.rank.title}" else "Ready to train Â· ${readiness.rank.title}",
+                            text = if (readiness.overallPercent >= 50) "On track \u2022 ${readiness.rank.title}" else "Ready to train \u2022 ${readiness.rank.title}",
                             style = MaterialTheme.typography.labelLarge,
                             color = Color.White
                         )

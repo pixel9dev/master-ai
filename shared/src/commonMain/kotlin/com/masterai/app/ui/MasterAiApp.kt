@@ -1,14 +1,13 @@
 package com.masterai.app.ui
 
-import androidx.compose.foundation.background
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.TrendingUp
 import androidx.compose.material.icons.rounded.AutoAwesome
@@ -34,13 +33,16 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.masterai.app.ui.components.MasterAiBrandBadge
+import com.masterai.app.ui.components.MasterAiSplashOverlay
 import com.masterai.app.ui.components.StatusBadge
 import com.masterai.app.ui.screens.HomeScreen
 import com.masterai.app.ui.screens.InterviewScreen
@@ -57,10 +59,12 @@ import com.masterai.app.ui.theme.MasterAiTheme
 @Composable
 fun MasterAiApp(
     onThemeChanged: (Boolean) -> Unit = {},
+    showSplash: Boolean = true,
     viewModel: MasterAiViewModel = viewModel { MasterAiViewModel() }
 ) {
     val state by viewModel.uiState.collectAsState()
     val snackbarHostState = remember { SnackbarHostState() }
+    var splashVisible by rememberSaveable { mutableStateOf(showSplash) }
 
     LaunchedEffect(state.progress.darkThemeEnabled) {
         onThemeChanged(state.progress.darkThemeEnabled)
@@ -84,39 +88,27 @@ fun MasterAiApp(
             unselectedTextColor = MaterialTheme.colorScheme.onSurfaceVariant
         )
 
-        Scaffold(
-            topBar = {
-                if (state.selectedModuleId == null) {
-                    TopAppBar(
-                        title = {
-                            Row(verticalAlignment = Alignment.CenterVertically) {
-                                Box(
-                                    modifier = Modifier
-                                        .size(30.dp)
-                                        .background(
-                                            brush = Brush.linearGradient(
-                                                listOf(ext.cobaltStart, ext.cobaltEnd, Color(0xFF06B6D4))
-                                            ),
-                                            shape = RoundedCornerShape(9.dp)
-                                        ),
-                                    contentAlignment = Alignment.Center
-                                ) {
-                                    Icon(
-                                        imageVector = Icons.Rounded.AutoAwesome,
-                                        contentDescription = null,
-                                        tint = Color.White,
-                                        modifier = Modifier.size(17.dp)
+        Box(modifier = Modifier.fillMaxSize()) {
+            Scaffold(
+                topBar = {
+                    if (state.selectedModuleId == null) {
+                        TopAppBar(
+                            title = {
+                                Row(verticalAlignment = Alignment.CenterVertically) {
+                                    MasterAiBrandBadge(
+                                        size = 33.dp,
+                                        borderWidth = 1.3.dp,
+                                        showSparkle = false
+                                    )
+                                    Spacer(Modifier.width(9.dp))
+                                    Text("Master AI", style = MaterialTheme.typography.titleLarge)
+                                    Spacer(Modifier.width(8.dp))
+                                    StatusBadge(
+                                        text = "${state.readiness.overallPercent}% Ready",
+                                        color = ext.emerald
                                     )
                                 }
-                                Spacer(Modifier.width(9.dp))
-                                Text("Master AI", style = MaterialTheme.typography.titleLarge)
-                                Spacer(Modifier.width(8.dp))
-                                StatusBadge(
-                                    text = "${state.readiness.overallPercent}% Ready",
-                                    color = ext.emerald
-                                )
-                            }
-                        },
+                            },
                         actions = {
                             IconButton(onClick = viewModel::toggleDarkTheme) {
                                 Icon(
@@ -224,6 +216,17 @@ fun MasterAiApp(
                         )
                     }
                 }
+            }
+            }
+
+            AnimatedVisibility(
+                visible = splashVisible,
+                exit = fadeOut()
+            ) {
+                MasterAiSplashOverlay(
+                    darkTheme = state.progress.darkThemeEnabled,
+                    onFinished = { splashVisible = false }
+                )
             }
         }
     }

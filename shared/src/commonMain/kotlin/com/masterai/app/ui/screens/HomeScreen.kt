@@ -227,7 +227,7 @@ fun HomeScreen(
         item {
             SectionHeader(
                 title = "AI Mastery Tracks",
-                subtitle = "7 role-aligned tracks Â· ${state.readiness.totalModules} engineering modules"
+                subtitle = "7 role-aligned tracks \u2022 ${state.readiness.totalModules} engineering modules"
             )
         }
 
@@ -480,7 +480,7 @@ private fun TrackAccordionCard(
                     }
                     Text(text = track.title, style = MaterialTheme.typography.titleMedium)
                     Text(
-                        text = "${trackProgress.completedCount}/${trackProgress.totalCount} modules Â· ${if (trackProgress.averageQuizPercent > 0) "Avg ${trackProgress.averageQuizPercent}%" else "Ready"}",
+                        text = "${trackProgress.completedCount}/${trackProgress.totalCount} modules \u2022 ${if (trackProgress.averageQuizPercent > 0) "Avg ${trackProgress.averageQuizPercent}%" else "Ready"}",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -535,7 +535,7 @@ private fun TrackAccordionCard(
                                 Column(modifier = Modifier.weight(1f)) {
                                     Text(text = module.title, style = MaterialTheme.typography.labelLarge)
                                     Text(
-                                        text = "${module.estimatedMinutes} min Â· ${module.subtitle}",
+                                        text = "${module.estimatedMinutes} min \u2022 ${module.subtitle}",
                                         style = MaterialTheme.typography.bodySmall,
                                         color = MaterialTheme.colorScheme.onSurfaceVariant
                                     )
