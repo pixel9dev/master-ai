@@ -16,3 +16,7 @@ iosApp/*.xcworkspace/xcuserdata/
 iosApp/*.xcodeproj/xcuserdata/
 .kotlin/
 /store-assets/
+
+# Firebase config (contains API keys)
+**/google-services.json
+**/GoogleService-Info.plist
