@@ -333,9 +333,9 @@ fun MasterAiSplashOverlay(
     LaunchedEffect(Unit) {
         entryProgress.animateTo(
             targetValue = 1f,
-            animationSpec = tween(durationMillis = 380, easing = FastOutSlowInEasing)
+            animationSpec = tween(durationMillis = 550, easing = FastOutSlowInEasing)
         )
-        delay(570)
+        delay(1_850)
         onFinished()
     }
 
@@ -401,7 +401,7 @@ fun MasterAiSplashOverlay(
             )
             Spacer(Modifier.height(10.dp))
             Text(
-                text = "AI ENGINEER STUDIO • KMP",
+                text = "AI ENGINEER STUDIO \u2022 KMP",
                 style = MaterialTheme.typography.labelMedium.copy(
                     letterSpacing = 1.6.sp,
                     fontWeight = FontWeight.SemiBold
@@ -409,7 +409,7 @@ fun MasterAiSplashOverlay(
                 color = subtitleColor
             )
             Spacer(Modifier.height(34.dp))
-            Canvas(modifier = Modifier.size(30.dp)) {
+            Canvas(modifier = Modifier.size(34.dp)) {
                 val strokePx = 3.dp.toPx()
                 drawArc(
                     color = if (darkTheme) Color(0xFF1E293B) else Color(0xFFD8E2F0),

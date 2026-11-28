@@ -21,7 +21,7 @@ class MasterAiInstrumentedTest {
     val composeRule = createAndroidComposeRule<MainActivity>()
 
     @Test
-    fun appContextMatchesNeutralPackage() {
+    fun appContextMatchesExpectedPackage() {
         val ctx = InstrumentationRegistry.getInstrumentation().targetContext
         assertEquals("com.pixel9.masterai", ctx.packageName)
     }

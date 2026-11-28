@@ -1,6 +1,7 @@
 package com.pixel9.masterai.ui
 
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
@@ -221,7 +222,7 @@ fun MasterAiApp(
 
             AnimatedVisibility(
                 visible = splashVisible,
-                exit = fadeOut()
+                exit = fadeOut(animationSpec = tween(durationMillis = 420))
             ) {
                 MasterAiSplashOverlay(
                     darkTheme = state.progress.darkThemeEnabled,
