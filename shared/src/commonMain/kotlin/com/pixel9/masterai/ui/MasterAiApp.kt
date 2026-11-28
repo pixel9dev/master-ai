@@ -97,9 +97,8 @@ fun MasterAiApp(
                             title = {
                                 Row(verticalAlignment = Alignment.CenterVertically) {
                                     MasterAiBrandBadge(
-                                        size = 33.dp,
-                                        borderWidth = 1.3.dp,
-                                        showSparkle = false
+                                        size = 34.dp,
+                                        borderWidth = 1.dp
                                     )
                                     Spacer(Modifier.width(9.dp))
                                     Text("Master AI", style = MaterialTheme.typography.titleLarge)
